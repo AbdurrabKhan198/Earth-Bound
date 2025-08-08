@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue - Earth Bound</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'Earth': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .filter-btn.active {
+            background-color: #0284c7;
+            color: white;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Sticky Navbar -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-lg z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="font-playfair text-2xl font-bold text-gray-800">
+                        Earth<span class="text-Earth-600">Bound</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-Earth-600 font-medium transition-colors duration-200">Home</a>
+                    <a href="about.html" class="text-gray-600 hover:text-Earth-600 font-medium transition-colors duration-200">About</a>
+                    <a href="catalogue.html" class="text-Earth-600 font-medium">Catalogue</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="text-gray-600 hover:text-Earth-600">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="font-playfair text-5xl md:text-6xl font-bold text-gray-900 mb-4">
+                    Complete Catalogue
+                </h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Explore our entire collection of premium Earth accessories, from elegant hats to cozy knitwear.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="py-8 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-6 items-center justify-between">
+                <!-- Search Bar -->
+                <div class="relative flex-1 max-w-md">
+                    <input type="text" placeholder="Search products..." class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-Earth-500 focus:border-transparent">
+                    <svg class="absolute left-3 top-3.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-3">
+                    <button class="filter-btn active px-4 py-2 rounded-full border border-gray-300 hover:border-Earth-500 transition-colors duration-200" data-filter="all">
+                        All Products
+                    </button>
+                    <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:border-Earth-500 transition-colors duration-200" data-filter="hats">
+                        Hats
+                    </button>
+                    <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:border-Earth-500 transition-colors duration-200" data-filter="bags">
+                        Bags
+                    </button>
+                    <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:border-Earth-500 transition-colors duration-200" data-filter="knitwear">
+                        Knitwear
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="products-grid">
+                <!-- Hats -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="hats">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Premium Wool Beanie" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Premium Wool Beanie</h3>
+                        <p class="text-gray-600 mb-4">Handcrafted from the finest merino wool</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$89</span>
+                            <button class="bg-Earth-600 text-white px-6 py-2 rounded-full hover:bg-Earth-700 transition-colors duration-200">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="hats">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Classic Felt Hat" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Classic Felt Hat</h3>
+                        <p class="text-gray-600 mb-4">Timeless design meets modern comfort</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$125</span>
+                            <button class="bg-Earth-600 text-white px-6 py-2 rounded-full hover:bg-Earth-700 transition-colors duration-200">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="hats">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1572307480813-ceb0e59d8325?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Knit Earth Cap" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Out of Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Knit Earth Cap</h3>
+                        <p class="text-gray-600 mb-4">Cozy hand-knit cap with traditional patterns</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$75</span>
+                            <button class="bg-gray-400 text-white px-6 py-2 rounded-full cursor-not-allowed">
+                                Sold Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bags -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="bags">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80" alt="Leather Earth Tote" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Leather Earth Tote</h3>
+                        <p class="text-gray-600 mb-4">Premium leather with brass hardware</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$245</span>
+                            <button class="bg-Earth-600 text-white px-6 py-2 rounded-full hover:bg-Earth-700 transition-colors duration-200">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="bags">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2076&q=80" alt="Canvas Backpack" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Canvas Earth Backpack</h3>
+                        <p class="text-gray-600 mb-4">Waterproof canvas with leather trim</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$189</span>
+                            <button class="bg-Earth-600 text-white px-6 py-2 rounded-full hover:bg-Earth-700 transition-colors duration-200">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="bags">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2025&q=80" alt="Crossbody Bag" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Out of Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Crossbody Messenger</h3>
+                        <p class="text-gray-600 mb-4">Compact leather crossbody with adjustable strap</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$165</span>
+                            <button class="bg-gray-400 text-white px-6 py-2 rounded-full cursor-not-allowed">
+                                Sold Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Knitwear -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="knitwear">
+                    <div class="relative">
+                        <img src="https://plus.unsplash.com/premium_photo-1673356302194-fb714f2b4df8?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cashmere Earth Scarf" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Out of Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Cashmere Earth Scarf</h3>
+                        <p class="text-gray-600 mb-4">100% pure cashmere luxury scarf</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$165</span>
+                            <button class="bg-gray-400 text-white px-6 py-2 rounded-full cursor-not-allowed">
+                                Sold Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="knitwear">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1700409843265-5b4d7c6b94b8?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hand-Knit Sweater" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Hand-Knit Sweater</h3>
+                        <p class="text-gray-600 mb-4">Artisanal craftsmanship in every stitch</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$295</span>
+                            <button class="bg-Earth-600 text-white px-6 py-2 rounded-full hover:bg-Earth-700 transition-colors duration-200">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="knitwear">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1606036136720-319e95f475fe?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Merino Wool Gloves" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Merino Wool Gloves</h3>
+                        <p class="text-gray-600 mb-4">Touchscreen-compatible gloves with cashmere lining</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$85</span>
+                            <button class="bg-Earth-600 text-white px-6 py-2 rounded-full hover:bg-Earth-700 transition-colors duration-200">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Products -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="hats">
+                    <div class="relative">
+                        <img src="https://plus.unsplash.com/premium_photo-1737405608412-e2b5ab3ac52d?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Fur Trapper Hat" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Fur Trapper Hat</h3>
+                        <p class="text-gray-600 mb-4">Luxurious faux fur trapper hat</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$145</span>
+                            <button class="bg-Earth-600 text-white px-6 py-2 rounded-full hover:bg-Earth-700 transition-colors duration-200">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="bags">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Hobo Bag" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Soft Leather Hobo</h3>
+                        <p class="text-gray-600 mb-4">Buttery soft leather hobo bag</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$195</span>
+                            <button class="bg-Earth-600 text-white px-6 py-2 rounded-full hover:bg-Earth-700 transition-colors duration-200">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="knitwear">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1732642003284-1732c4bcad2b?q=80&w=436&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cable Knit Cardigan" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Cable Knit Cardigan</h3>
+                        <p class="text-gray-600 mb-4">Classic cable knit pattern with horn buttons</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-Earth-600">$225</span>
+                            <button class="bg-Earth-600 text-white px-6 py-2 rounded-full hover:bg-Earth-700 transition-colors duration-200">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="font-playfair text-2xl font-bold mb-4">
+                        Earth<span class="text-Earth-400">Bound</span>
+                    </h3>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Premium Earth accessories crafted with passion and designed for those who appreciate quality and style.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-Earth-400 transition-colors duration-200">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-Earth-400 transition-colors duration-200">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-Earth-400 transition-colors duration-200">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-Earth-400 transition-colors duration-200">Home</a></li>
+                        <li><a href="hats.html" class="text-gray-400 hover:text-Earth-400 transition-colors duration-200">Hats</a></li>
+                        <li><a href="bags.html" class="text-gray-400 hover:text-Earth-400 transition-colors duration-200">Bags</a></li>
+                        <li><a href="knitwear.html" class="text-gray-400 hover:text-Earth-400 transition-colors duration-200">Knitwear</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>hello@EarthBound.com</li>
+                        <li>+1 (555) 123-4567</li>
+                        <li>123 Earth St, Snow City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 EarthBound. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const products = document.querySelectorAll('.product-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.getAttribute('data-filter');
+                
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Filter products
+                products.forEach(product => {
+                    if (filter === 'all' || product.getAttribute('data-category') === filter) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            products.forEach(product => {
+                const title = product.querySelector('h3').textContent.toLowerCase();
+                const description = product.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

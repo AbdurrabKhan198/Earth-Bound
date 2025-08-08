@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winter Elegance - Premium Winter Accessories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'winter': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-slide {
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        .hero-slide.active {
+            opacity: 1;
+        }
+        .category-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .category-card:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .cart-sidebar {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .cart-sidebar.open {
+            transform: translateX(0);
+        }
+        .cart-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .cart-item {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .add-to-cart-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .add-to-cart-btn:active {
+            transform: scale(0.95);
+        }
+        .cart-badge {
+            animation: bounce 0.6s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Sticky Navbar -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-lg z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <h1 class="font-playfair text-2xl font-bold text-gray-800">
+                        Earth<span class="text-winter-600">Bound</span>
+                    </h1>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-800 hover:text-winter-600 font-medium transition-colors duration-200">Home</a>
+                    <a href="about.html" class="text-gray-600 hover:text-winter-600 font-medium transition-colors duration-200">About</a>
+                    <a href="catalogue.html" class="text-gray-600 hover:text-winter-600 font-medium transition-colors duration-200">Catalogue</a>
+                </div>
+                
+                <!-- Cart Icon -->
+                <div class="flex items-center space-x-4">
+                    <button id="cart-toggle" class="relative p-2 text-gray-600 hover:text-winter-600 transition-colors duration-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                        </svg>
+                        <span id="cart-count" class="cart-badge absolute -top-1 -right-1 bg-winter-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-semibold">0</span>
+                    </button>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="text-gray-600 hover:text-winter-600">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="cart-overlay fixed inset-0 bg-black bg-opacity-50 z-50"></div>
+    <div id="cart-sidebar" class="cart-sidebar fixed top-0 right-0 h-full w-96 bg-white shadow-2xl z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-playfair text-2xl font-bold text-gray-900">Shopping Cart</h2>
+                <button id="cart-close" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="space-y-4 mb-6">
+                <!-- Cart items will be dynamically added here -->
+            </div>
+            
+            <div id="cart-empty" class="text-center py-8">
+                <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                </svg>
+                <p class="text-gray-500 text-lg">Your cart is empty</p>
+                <p class="text-gray-400 text-sm">Add some beautiful winter accessories!</p>
+            </div>
+            
+            <div id="cart-summary" class="border-t border-gray-200 pt-4 hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold text-gray-900">Total:</span>
+                    <span id="cart-total" class="text-2xl font-bold text-winter-600">$0</span>
+                </div>
+                <button class="w-full bg-winter-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-winter-700 transition-colors duration-200">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Slider -->
+    <section class="relative h-screen bg-gradient-to-br from-winter-50 to-blue-100 overflow-hidden">
+        <!-- Slide 1 - Hats -->
+        <div class="hero-slide active absolute inset-0 flex items-center justify-center">
+            <div class="absolute inset-0 bg-gradient-to-r from-winter-900/20 to-transparent"></div>
+            <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+                <h2 class="font-playfair text-5xl md:text-7xl font-bold mb-6">
+                    Elegant Winter Hats
+                </h2>
+                <p class="text-xl md:text-2xl mb-8 text-winter-100">
+                    Discover our collection of premium winter hats that combine style and warmth
+                </p>
+                <a href="hats.html" class="inline-block bg-white text-winter-900 px-8 py-4 rounded-full font-semibold hover:bg-winter-50 transition-all duration-300 transform hover:scale-105 shadow-xl">
+                    Shop Hats
+                </a>
+            </div>
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1556306535-0f09a537f0a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+        </div>
+
+        <!-- Slide 2 - Bags -->
+        <div class="hero-slide absolute inset-0 flex items-center justify-center">
+            <div class="absolute inset-0 bg-gradient-to-r from-gray-900/30 to-transparent"></div>
+            <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+                <h2 class="font-playfair text-5xl md:text-7xl font-bold mb-6">
+                    Luxury Winter Bags
+                </h2>
+                <p class="text-xl md:text-2xl mb-8 text-gray-200">
+                    Premium leather and canvas bags designed for the modern winter lifestyle
+                </p>
+                <a href="bags.html" class="inline-block bg-white text-gray-900 px-8 py-4 rounded-full font-semibold hover:bg-gray-50 transition-all duration-300 transform hover:scale-105 shadow-xl">
+                    Shop Bags
+                </a>
+            </div>
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80');"></div>
+        </div>
+
+        <!-- Slide 3 - Knitwear -->
+        <div class="hero-slide absolute inset-0 flex items-center justify-center">
+            <div class="absolute inset-0 bg-gradient-to-r from-amber-900/20 to-transparent"></div>
+            <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+                <h2 class="font-playfair text-5xl md:text-7xl font-bold mb-6">
+                    Cozy Winter Knitwear
+                </h2>
+                <p class="text-xl md:text-2xl mb-8 text-amber-100">
+                    Handcrafted knitwear that wraps you in warmth and sophistication
+                </p>
+                <a href="knitwear.html" class="inline-block bg-white text-amber-900 px-8 py-4 rounded-full font-semibold hover:bg-amber-50 transition-all duration-300 transform hover:scale-105 shadow-xl">
+                    Shop Knitwear
+                </a>
+            </div>
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+        </div>
+
+        <!-- Slider Navigation -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3">
+            <button class="slider-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors duration-200 active" data-slide="0"></button>
+            <button class="slider-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors duration-200" data-slide="1"></button>
+            <button class="slider-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors duration-200" data-slide="2"></button>
+        </div>
+    </section>
+
+    <!-- Our Categories Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Our Categories
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Discover our carefully curated collection of premium winter accessories
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Hats Category -->
+                <a href="hats.html" class="category-card group">
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl bg-gradient-to-br from-winter-500 to-winter-700 h-80">
+                        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('https://images.unsplash.com/photo-1556306535-0f09a537f0a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <h3 class="font-playfair text-3xl font-bold text-white mb-2">Hats</h3>
+                            <p class="text-winter-100 text-lg">Elegant winter headwear</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Bags Category -->
+                <a href="bags.html" class="category-card group">
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl bg-gradient-to-br from-gray-600 to-gray-800 h-80">
+                        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <h3 class="font-playfair text-3xl font-bold text-white mb-2">Bags</h3>
+                            <p class="text-gray-200 text-lg">Luxury winter bags</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Knitwear Category -->
+                <a href="knitwear.html" class="category-card group">
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl bg-gradient-to-br from-amber-500 to-amber-700 h-80">
+                        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('https://images.unsplash.com/photo-1612797748239-a83ed306dcfc?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <h3 class="font-playfair text-3xl font-bold text-white mb-2">Knitwear</h3>
+                            <p class="text-amber-100 text-lg">Cozy winter essentials</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Products Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Top Products
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Our most popular winter accessories, loved by customers worldwide
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Wool Beanie" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Premium Wool Beanie</h3>
+                        <p class="text-gray-600 mb-4">Handcrafted from the finest merino wool</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-winter-600">$89</span>
+                            <button class="add-to-cart-btn bg-winter-600 text-white px-6 py-2 rounded-full hover:bg-winter-700 transition-colors duration-200" 
+                                    data-name="Premium Wool Beanie" 
+                                    data-price="89" 
+                                    data-image="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80" alt="Leather Tote" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Leather Winter Tote</h3>
+                        <p class="text-gray-600 mb-4">Premium leather with brass hardware</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-winter-600">$245</span>
+                            <button class="add-to-cart-btn bg-winter-600 text-white px-6 py-2 rounded-full hover:bg-winter-700 transition-colors duration-200"
+                                    data-name="Leather Winter Tote" 
+                                    data-price="245" 
+                                    data-image="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://plus.unsplash.com/premium_photo-1736708465855-ca15aee5eba6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cashmere Scarf" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Out of Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Cashmere Winter Scarf</h3>
+                        <p class="text-gray-600 mb-4">100% pure cashmere luxury</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-winter-600">$165</span>
+                            <button class="bg-gray-400 text-white px-6 py-2 rounded-full cursor-not-allowed">
+                                Sold Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Felt Hat" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Classic Felt Hat</h3>
+                        <p class="text-gray-600 mb-4">Timeless design meets modern comfort</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-winter-600">$125</span>
+                            <button class="add-to-cart-btn bg-winter-600 text-white px-6 py-2 rounded-full hover:bg-winter-700 transition-colors duration-200"
+                                    data-name="Classic Felt Hat" 
+                                    data-price="125" 
+                                    data-image="https://images.unsplash.com/photo-1521369909029-2afed882baee?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2076&q=80" alt="Canvas Backpack" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Canvas Winter Backpack</h3>
+                        <p class="text-gray-600 mb-4">Waterproof canvas with leather trim</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-winter-600">$189</span>
+                            <button class="add-to-cart-btn bg-winter-600 text-white px-6 py-2 rounded-full hover:bg-winter-700 transition-colors duration-200"
+                                    data-name="Canvas Winter Backpack" 
+                                    data-price="189" 
+                                    data-image="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2076&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1732642003284-1732c4bcad2b?q=80&w=436&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Knit Sweater" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mb-2">Hand-Knit Sweater</h3>
+                        <p class="text-gray-600 mb-4">Artisanal craftsmanship in every stitch</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-winter-600">$295</span>
+                            <button class="add-to-cart-btn bg-winter-600 text-white px-6 py-2 rounded-full hover:bg-winter-700 transition-colors duration-200"
+                                    data-name="Hand-Knit Sweater" 
+                                    data-price="295" 
+                                    data-image="https://images.unsplash.com/photo-1506629904893-a1b552e5b69f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="font-playfair text-2xl font-bold mb-4">
+                        Earth<span class="text-winter-400">Bound</span>
+                    </h3>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Premium winter accessories crafted with passion and designed for those who appreciate quality and style.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-winter-400 transition-colors duration-200">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-winter-400 transition-colors duration-200">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-winter-400 transition-colors duration-200">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-winter-400 transition-colors duration-200">Home</a></li>
+                        <li><a href="hats.html" class="text-gray-400 hover:text-winter-400 transition-colors duration-200">Hats</a></li>
+                        <li><a href="bags.html" class="text-gray-400 hover:text-winter-400 transition-colors duration-200">Bags</a></li>
+                        <li><a href="knitwear.html" class="text-gray-400 hover:text-winter-400 transition-colors duration-200">Knitwear</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>hello@EarthBound.com</li>
+                        <li>+1 (555) 123-4567</li>
+                        <li>123 Winter St, Snow City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 EarthBound. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        let cartTotal = 0;
+
+        // Cart toggle functionality
+        const cartToggle = document.getElementById('cart-toggle');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartClose = document.getElementById('cart-close');
+        const cartCount = document.getElementById('cart-count');
+        const cartItems = document.getElementById('cart-items');
+        const cartEmpty = document.getElementById('cart-empty');
+        const cartSummary = document.getElementById('cart-summary');
+        const cartTotalElement = document.getElementById('cart-total');
+
+        function openCart() {
+            cartSidebar.classList.add('open');
+            cartOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartSidebar.classList.remove('open');
+            cartOverlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        cartToggle.addEventListener('click', openCart);
+        cartClose.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+                const image = this.getAttribute('data-image');
+                
+                // Add to cart array
+                cart.push({ name, price, image, quantity: 1 });
+                cartTotal += price;
+                
+                // Update cart count
+                cartCount.textContent = cart.length;
+                cartCount.classList.add('cart-badge');
+                
+                // Update cart display
+                updateCartDisplay();
+                
+                // Show success feedback
+                this.textContent = 'Added!';
+                this.style.backgroundColor = '#10b981';
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                    this.style.backgroundColor = '';
+                }, 1000);
+                
+                // Open cart after a short delay
+                setTimeout(openCart, 500);
+            });
+        });
+
+        function updateCartDisplay() {
+            if (cart.length === 0) {
+                cartEmpty.style.display = 'block';
+                cartSummary.style.display = 'none';
+                cartItems.innerHTML = '';
+            } else {
+                cartEmpty.style.display = 'none';
+                cartSummary.style.display = 'block';
+                
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-900">${item.name}</h4>
+                            <p class="text-gray-600">$${item.price}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="quantity-btn w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span class="w-8 text-center">${item.quantity}</span>
+                            <button class="quantity-btn w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="remove-btn text-red-500 hover:text-red-700 ml-2" onclick="removeItem(${index})">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                cartTotalElement.textContent = `$${cartTotal.toFixed(2)}`;
+            }
+        }
+
+        function updateQuantity(index, change) {
+            if (cart[index].quantity + change > 0) {
+                cart[index].quantity += change;
+                cartTotal += cart[index].price * change;
+                updateCartDisplay();
+            }
+        }
+
+        function removeItem(index) {
+            cartTotal -= cart[index].price * cart[index].quantity;
+            cart.splice(index, 1);
+            cartCount.textContent = cart.length;
+            updateCartDisplay();
+        }
+
+        // Hero Slider Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('bg-white'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('bg-white');
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // Auto-advance slides every 5 seconds
+        setInterval(nextSlide, 5000);
+        
+        // Dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+    </script>
+</body>
+</html> 
